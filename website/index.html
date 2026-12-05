@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>GraphMend and predicates passed as parameters</title>
+  <meta name="description" content="An independent check of whether GraphMend's [Where] rule fixes a graph break when the data-dependent condition is passed in as a parameter.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark">GraphMend, one rule checked</p>
+    <nav aria-label="Sections">
+      <a href="#paper">Paper</a>
+      <a href="#study">Our study</a>
+      <a href="#bench">Program bench</a>
+    </nav>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The file data.json was missing or not readable, so no numbers are shown.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="question">
+        <div class="lead-text">
+          <h1 id="question">Does GraphMend still fix a data-dependent branch when the condition arrives as a parameter?</h1>
+          <h2 class="kicker">What the paper showed</h2>
+          <p>GraphMend rewrites PyTorch model source in the Jac compiler before TorchDynamo traces it, so that common graph breaks never happen. On the paper's 27 models it removed most of the graph breaks it found, and its own harness, rerun here on one model, gave the result the paper reports for that row.</p>
+          <h2 class="kicker">What we found on 12 generated programs</h2>
+          <p class="finding" data-claim="C1"></p>
+          <p class="control" data-claim="C2"></p>
+          <p><a class="action" href="#bench">Open the program bench</a></p>
+        </div>
+        <figure class="saved" aria-labelledby="saved-cap">
+          <figcaption id="saved-cap">Saved example: program <span data-slot="saved-id"></span>, condition <code data-slot="saved-pred"></code></figcaption>
+          <div class="rail-pair" data-slot="saved-rails"></div>
+          <details>
+            <summary>Show the two source forms</summary>
+            <div class="stack-grid" data-slot="saved-source"></div>
+          </details>
+        </figure>
+      </section>
+
+      <div class="halves">
+        <section id="paper" aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper: GraphMend on its 27-model benchmark</h2>
+          <p>A graph break is a point where TorchDynamo stops capturing one FX graph, falls back to Python and starts a new graph. Each break costs a compiled region and a trip through the interpreter.</p>
+          <p>GraphMend is a source pass with three rules that fire only when their legality conditions hold:</p>
+          <ul>
+            <li><strong>[Where]</strong> turns an <code>if</code> on a tensor-valued condition into <code>torch.where</code>, when both branches give tensors of the same shape and type and have no side effects</li>
+            <li><strong>[Trap]</strong> handles validation guards</li>
+            <li><strong>[Defer]</strong> moves print and logger calls out of the traced region</li>
+          </ul>
+          <p>A condition counts as data-dependent when it applies a Torch operation that reads tensor contents, or when use-def analysis traces it back to one. Function parameters are not assumed data-dependent.</p>
+          <h3>Reproduced: the authors' harness on t5-small</h3>
+          <p data-claim="C7"></p>
+          <p class="note">This is the one paper row we ran. The other two planned rows were not run.</p>
+        </section>
+
+        <section id="study" aria-labelledby="study-h">
+          <h2 id="study-h">Our extension: 12 generated programs, condition inline or passed as a parameter</h2>
+          <p>The paper's rule text suggests a gap: if the caller computes the condition and passes it to a helper, [Where] may not see it as data-dependent. We wrote 12 small programs, each in two forms. The inline form tests the condition in <code>forward</code>. The parameter form computes it in <code>forward</code> and branches on it inside <code>_select</code>. The inline form is the positive control.</p>
+          <h3>Primary result on the 12 matched pairs</h3>
+          <p data-claim="C1"></p>
+          <h3>Positive control: the inline form</h3>
+          <p data-claim="C2"></p>
+          <ul class="claim-list">
+            <li data-claim="C3"></li>
+            <li data-claim="C4"></li>
+          </ul>
+          <h3>Parameter form</h3>
+          <p data-claim="C5"></p>
+          <h3>Output and completeness on all 48 calls</h3>
+          <p data-claim="C6"></p>
+        </section>
+      </div>
+
+      <section id="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Program bench: the 12 generated programs</h2>
+        <p class="note">Pick a program, read its source, see the graphs and breaks TorchDynamo reported with GraphMend off and on, compare it with a second program and download the evidence. Every count here is read from the validated rows.</p>
+        <div class="bench">
+          <div class="bench-list">
+            <h3 id="list-h">Programs</h3>
+            <ol class="program-list" aria-labelledby="list-h" data-slot="list"></ol>
+            <div class="playback">
+              <button id="play" type="button">Step through all programs</button>
+              <button id="pause" type="button" hidden>Pause</button>
+              <p id="playstate" class="note" aria-live="polite">stopped</p>
+            </div>
+          </div>
+          <div class="bench-main">
+            <div class="form-switch" role="group" aria-label="Source form">
+              <button type="button" data-form="inline" aria-pressed="true">Inline condition</button>
+              <button type="button" data-form="param" aria-pressed="false">Condition as parameter</button>
+            </div>
+            <h3 id="sheet-h" data-slot="sheet-title"></h3>
+            <div class="rail-pair" data-slot="sheet-rails"></div>
+            <pre class="listing" tabindex="0" role="region" aria-label="Program source"><code data-slot="sheet-source"></code></pre>
+            <dl class="pair-list" data-slot="sheet-facts"></dl>
+            <div class="compare">
+              <label for="compare">Compare with</label>
+              <select id="compare"></select>
+              <div class="compare-out" data-slot="compare-out" aria-live="polite"></div>
+            </div>
+            <button id="export" class="primary" type="button">Download evidence for this pair</button>
+            <p class="note">The download is JSON with the package version, the sha256 of data.json and the claim ids it supports. <code>tools/check_export.py</code> checks it against the shipped data and rows.json.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="chart" aria-labelledby="chart-h">
+        <h2 id="chart-h">Breaks left after GraphMend, 12 generated programs</h2>
+        <p class="note">One row per program. Each solid bar is the break count with GraphMend on; a dashed outline after it shows the breaks GraphMend removed, and a dot marks 0 breaks left. The selected program is drawn in green.</p>
+        <div class="scroll-region" role="region" aria-label="Breaks chart" tabindex="0" data-slot="chart"></div>
+      </section>
+
+      <section id="more" aria-labelledby="more-h">
+        <h2 id="more-h">Methods, checks, limits and sources</h2>
+        <details>
+          <summary>Methods</summary>
+          <p>Each program was traced with TorchDynamo through the GraphMend artifact, once with the GraphMend pass off and once on, and the harness recorded captured graphs, graph breaks and a hash of the output. The protocol, the templates, the runner and the analysis were sealed before the run. The prediction needed at least 10 of 12 pairs where the inline form reaches 0 breaks while the parameter form keeps at least 1, with at most 2 inline controls left unfixed.</p>
+        </details>
+        <details>
+          <summary>Checks on the extension run</summary>
+          <ul class="claim-list">
+            <li data-claim="C8"></li>
+            <li data-claim="C9"></li>
+          </ul>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <ul>
+            <li data-claim="C10"></li>
+            <li>The inline failures show where our generated program shapes differ from the patterns [Where] matches. They are not a measurement on the paper's benchmark.</li>
+            <li>Small random-initialised model configs, CPU torch instead of the CUDA build.</li>
+            <li>Why [Where] skips the relu and tanh branches and the norm condition was not investigated.</li>
+            <li>Whether this question was studied before was not searched.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Evidence: every claim with its label</summary>
+          <ol class="evidence" data-slot="evidence"></ol>
+        </details>
+        <details>
+          <summary>Sources and licences</summary>
+          <ul>
+            <li>GraphMend: Code Transformations for Fixing Graph Breaks in PyTorch 2, <a href="https://arxiv.org/abs/2509.16248v5">arXiv 2509.16248v5</a></li>
+            <li>Artifact: <a href="https://github.com/savini98/CGO_AE_GraphMend">savini98/CGO_AE_GraphMend</a> at commit 8ac2d52, MIT</li>
+            <li>Jac compiler: <a href="https://github.com/jaseci-labs/jaseci">jaseci-labs/jaseci</a> at commit e2b6b9f, MIT</li>
+            <li>Design review method: unslop by Damir Sokolovsky, CC BY 4.0</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of GraphMend: Code Transformations for Fixing Graph Breaks in PyTorch 2; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

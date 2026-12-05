@@ -1,0 +1,132 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/rows.json": "88ea4f30e126c798d571bfa368bfbb26f0d4fb56f6ee5d78e320419d8e3bbd1b",
+  "results/extension/progress.jsonl": "296b2a18681418d4ca73355e26582e70f91c725a60ff0240b4efb230d34e3fdd",
+  "results/extension-summary.json": "388d84a69f71064e58679f6e6cb08681137906d976b1f26813ccdd2d183782d6",
+  "results/freeze.json": "a6977e8c70896b6a34c5ced8668d54dd3126f20187858263606440933e4be059",
+  "PROTOCOL.md": "a8e40e61f6f67d977970ae2ee7a82f1c63b6188e6a230271457ec0487baf4cc7",
+  "results/extension/receipts/*": "bcc93f8c4d0354a4db2175793b2e5f0d2531058fdbb1868c1e36ddb26a051ce5"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "membership: 48 rows, each (template, variant, arm) exactly once",
+   "ok": true,
+   "detail": "48 rows, 48 unique, expected 48"
+  },
+  {
+   "name": "order: rows follow the protocol loop order (template, inline/param, off/on)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "split: template ids are 0 to 11; the std dev template is absent",
+   "ok": true,
+   "detail": "ids [0, 1, 10, 11, 2, 3, 4, 5, 6, 7, 8, 9]"
+  },
+  {
+   "name": "progress.jsonl equals rows.json row for row",
+   "ok": true,
+   "detail": "48 progress lines vs 48 rows"
+  },
+  {
+   "name": "every row equals the GMRESULT line parsed from its own receipt",
+   "ok": true,
+   "detail": "48 receipts; mismatched: []"
+  },
+  {
+   "name": "identity: breaks = graphs - 1 on every row",
+   "ok": true,
+   "detail": "violations []"
+  },
+  {
+   "name": "output fingerprints are 16 hex characters",
+   "ok": true,
+   "detail": "bad []"
+  },
+  {
+   "name": "same output fingerprint across all 4 calls of a template (same function, same input)",
+   "ok": true,
+   "detail": "templates differing []"
+  },
+  {
+   "name": "recomputed summary equals results/extension-summary.json",
+   "ok": true,
+   "detail": "{\"discordant_predicted\": 5, \"discordant_reverse\": 0, \"inline_control_not_fixed\": 7, \"missing\": 0, \"outputs_changed\": 0, \"pairs\": 12, \"sign_test_p\": 0.0625, \"verdict\": \"inconclusive\"}"
+  },
+  {
+   "name": "reported: param form 3 breaks off and 3 on in 12 of 12",
+   "ok": true,
+   "detail": "12"
+  },
+  {
+   "name": "reported: inline (x*2, x-1) fixed in 5 of 6, template 8 (norm) not fixed",
+   "ok": true,
+   "detail": "{\"param_off3_on3\": 12, \"inline_branch0_fixed\": 5, \"inline_branch1_fixed\": 0, \"inline_branch0_unfixed_ids\": [8]}"
+  },
+  {
+   "name": "reported: inline (relu, tanh) fixed in 0 of 6",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "name": "seal: every file in results/freeze.json still matches its SHA-256",
+   "ok": true,
+   "detail": "8 files, broken []"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap rows 0 and 1",
+   "rejected": true
+  },
+  {
+   "name": "score change: t00 param on breaks 3 to 0",
+   "rejected": true
+  },
+  {
+   "name": "score change keeping breaks = graphs - 1",
+   "rejected": true
+  },
+  {
+   "name": "output fingerprint change on one row",
+   "rejected": true
+  },
+  {
+   "name": "membership: drop the last row",
+   "rejected": true
+  },
+  {
+   "name": "membership: replace last row with a duplicate of row 0",
+   "rejected": true
+  },
+  {
+   "name": "label flip: swap arm labels of t00 param",
+   "rejected": true
+  },
+  {
+   "name": "label flip: swap variant labels of t00 off rows",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 5,
+  "pairs": 12,
+  "missing": 0,
+  "outputs_changed": 0,
+  "inline_control_not_fixed": 7,
+  "discordant_predicted": 5,
+  "discordant_reverse": 0,
+  "sign_test_p": 0.0625,
+  "verdict": "inconclusive",
+  "descriptive": {
+   "param_off3_on3": 12,
+   "inline_branch0_fixed": 5,
+   "inline_branch1_fixed": 0,
+   "inline_branch0_unfixed_ids": [
+    8
+   ]
+  }
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-106-bench"],
+  "colorSchemes": ["light", "dark"],
+  "steps": [
+    {"name": "select program 8", "actions": [{"click": "[data-program='8']"}], "expect": [{"text": ["[data-slot='sheet-title']", "Program 8"]}, {"text": ["[data-slot='sheet-facts']", "control not fixed"]}]},
+    {"name": "switch to parameter form", "actions": [{"click": "[data-form='param']"}], "expect": [{"text": ["[data-slot='sheet-source']", "_select"]}, {"text": ["[data-slot='sheet-rails']", "3 breaks"]}]},
+    {"name": "compare with program 2", "actions": [{"select": ["#compare", "2"]}], "expect": [{"text": ["[data-slot='compare-out']", "Program 2"]}]},
+    {"name": "open methods", "actions": [{"click": "#more details:first-of-type summary"}], "expect": [{"visible": "#more details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

@@ -1,0 +1,10 @@
+{
+ "pairs": 12,
+ "missing": 0,
+ "outputs_changed": 0,
+ "inline_control_not_fixed": 7,
+ "discordant_predicted": 5,
+ "discordant_reverse": 0,
+ "sign_test_p": 0.0625,
+ "verdict": "inconclusive"
+}

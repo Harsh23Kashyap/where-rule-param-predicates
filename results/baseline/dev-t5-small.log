@@ -1,0 +1,68 @@
+
+------------------------------------------------------------------
+STEP 0  environment
+
+------------------------------------------------------------------
+  repo        ./work/CGO_AE_GraphMend
+  interpreter ./environment/.venv/bin/python (3.13.14)
+  torch        2.12.1
+  transformers 4.52.4
+  numpy        2.4.6
+  typeshed    present
+
+------------------------------------------------------------------
+C1  graph breaks repaired, model behaviour preserved
+
+------------------------------------------------------------------
+  each row compiles its model twice, GraphMend off then on, so this is
+  slow on a cold cache. Each row prints as it finishes.
+
+measuring 1 model(s)
+this takes a while: every row compiles the model twice
+
+model                          breaks    after   fixed   correctness
+--------------------------------------------------------------------
+  |   ... t5-small
+t5-small                            3        0    100%           yes   float32    cpu
+model                             breaks  fixed  left   rate   correctness     dtype device
+----------------------------------------------------------------------------------------------
+Florence-2                             -      -     -      -       skipped         -      -
+MoLFormer-XL-both10pct                 -      -     -      -       skipped         -      -
+PegasusForCausalLM                     -      -     -      -       skipped         -      -
+Phi-4-mini-instruct                    -      -     -      -       skipped         -      -
+Qwen-Audio-Chat                        -      -     -      -       skipped         -      -
+bart                                   -      -     -      -       skipped         -      -
+bart-base                              -      -     -      -       skipped         -      -
+biogpt                                 -      -     -      -       skipped         -      -
+blenderbot-400M-distill                -      -     -      -       skipped         -      -
+chronos-bolt-small                     -      -     -      -       skipped         -      -
+clap-htsat-fused                       -      -     -      -       skipped         -      -
+flan-t5-large                          -      -     -      -       skipped         -      -
+grounding-dino                         -      -     -      -       skipped         -      -
+grounding-dino-base                    -      -     -      -       skipped         -      -
+inclusively-reformulation-it5          -      -     -      -       skipped         -      -
+layoutlmv3-base                        -      -     -      -       skipped         -      -
+longformer-base-4096                   -      -     -      -       skipped         -      -
+moe-minicpm-x4-base                    -      -     -      -       skipped         -      -
+opus-mt-fr-en                          -      -     -      -       skipped         -      -
+rebel-large                            -      -     -      -       skipped         -      -
+stella-en-400M-v5                      -      -     -      -       skipped         -      -
+t5-3b                                  -      -     -      -       skipped         -      -
+t5-base                                -      -     -      -       skipped         -      -
+t5-small                               3      3     0   100%     identical   float32    cpu
+whisper                                -      -     -      -       skipped         -      -
+whisper-base                           -      -     -      -       skipped         -      -
+whisper-small                          -      -     -      -       skipped         -      -
+----------------------------------------------------------------------------------------------
+TOTAL                                  3      3     0   100%
+
+GraphMend eliminated 3 of 3 graph breaks (100%) across 1 models, and every row carrying an output comparison produced a BIT-IDENTICAL result with the transform on and off.
+Breaks that remain are the categories the paper places out of scope: dynamic-shape operators and tensor.item() calls.
+
+------------------------------------------------------------------
+SUMMARY
+
+------------------------------------------------------------------
+C1: graph breaks were repaired and every compared output was identical.
+
+--- stderr ---

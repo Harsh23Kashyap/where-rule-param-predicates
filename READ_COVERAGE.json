@@ -1,0 +1,102 @@
+{
+ "paper": {
+  "title": "GraphMend: Code Transformations for Fixing Graph Breaks in PyTorch 2",
+  "version": "arXiv 2509.16248v5",
+  "url": "https://arxiv.org/abs/2509.16248v5",
+  "pdf_sha256": "9d34bb90280a0e888ce70141501f5b4d12334531bf93a7c2dfc2e034e9aa378a"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "4 GraphMend Compiler Technique (4.1, 4.2, Table 1 transformation rules)",
+  "5 Evaluation: Experimental Setup, Benchmark Suite, Profiling Methodology",
+  "5.1 GraphMend's Ability to Fix Graph Breaks (including output correctness validation)",
+  "Table 2 benchmark suite (graph breaks, causes, fix rates, speedups)",
+  "5.2 Cold Start Speedup",
+  "5.3 Steady-State Forward Pass Speedup",
+  "5.4 Throughput Improvement",
+  "Conclusion"
+ ],
+ "pages_total": 16,
+ "pages_read": 7,
+ "pages_skimmed": 9,
+ "pages_read_list": [
+  1,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11
+ ],
+ "pages_skimmed_list": [
+  2,
+  3,
+  4,
+  5,
+  12,
+  13,
+  14,
+  15,
+  16
+ ],
+ "figures_total": 13,
+ "figures_inspected": [
+  "Table 2 (tab:benchmark-merged), read in full from the LaTeX source",
+  "Table 1 (tab:graphmend-rules), read in full from the LaTeX source"
+ ],
+ "code": {
+  "repo": "https://github.com/savini98/CGO_AE_GraphMend",
+  "commit": "8ac2d5205751dbd4ed8f09890e8144ca05a2739e",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "README.md",
+    "lines": 150
+   },
+   {
+    "path": "artifact/README.md",
+    "lines": 150
+   },
+   {
+    "path": "scripts/setup.sh",
+    "lines": 80
+   },
+   {
+    "path": "artifact/verify_break_elimination.py",
+    "lines": 75
+   },
+   {
+    "path": "paper_eval/registry.py",
+    "lines": 85
+   },
+   {
+    "path": "LICENSE",
+    "lines": 5
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "artifact/run_latency_analysis.py, artifact/gpu/",
+   "reason": "claim C3 is GPU wall-clock timing; not reproduced"
+  },
+  {
+   "path": "artifact/Dockerfile",
+   "reason": "Docker is not allowed"
+  },
+  {
+   "path": "patches/graphmend.patch",
+   "reason": "203-file compiler patch; it is applied as is, not read line by line at express depth"
+  },
+  {
+   "path": "Figures (11 trace, activity, throughput and diagram PDFs)",
+   "reason": "they show GPU latency results (C3) or the compiler diagram, not the reproduced count result; not inspected as images"
+  }
+ ],
+ "open_questions": [
+  "Do the CPU small-config break counts match Table 2 for each offline row? The artifact README says some absolute counts differ by dtype and configuration.",
+  "Jaseci submodule license not yet read.",
+  "Are Python 3.13 and torch 2.12.1 wheels available for macOS arm64?"
+ ]
+}

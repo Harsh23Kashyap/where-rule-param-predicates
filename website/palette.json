@@ -1,0 +1,21 @@
+{"pairs": [
+ {"name": "light text on page", "fg": "#1f2320", "bg": "#f6f6f3", "kind": "text"},
+ {"name": "light text on raised", "fg": "#1f2320", "bg": "#ffffff", "kind": "text"},
+ {"name": "light secondary on page", "fg": "#464b45", "bg": "#f6f6f3", "kind": "text"},
+ {"name": "light muted on page", "fg": "#5c615a", "bg": "#f6f6f3", "kind": "text"},
+ {"name": "light muted on raised", "fg": "#5c615a", "bg": "#ffffff", "kind": "text"},
+ {"name": "light accent text on page", "fg": "#47721c", "bg": "#f6f6f3", "kind": "text"},
+ {"name": "light accent text on raised", "fg": "#47721c", "bg": "#ffffff", "kind": "text"},
+ {"name": "light button text on accent", "fg": "#ffffff", "bg": "#47721c", "kind": "text"},
+ {"name": "light rail segment on raised", "fg": "#47721c", "bg": "#ffffff", "kind": "ui"},
+ {"name": "light chart bar neutral on raised", "fg": "#6f746c", "bg": "#ffffff", "kind": "ui"},
+ {"name": "dark text on page", "fg": "#e6e8e3", "bg": "#161816", "kind": "text"},
+ {"name": "dark text on raised", "fg": "#e6e8e3", "bg": "#1e211e", "kind": "text"},
+ {"name": "dark secondary on page", "fg": "#b9bdb6", "bg": "#161816", "kind": "text"},
+ {"name": "dark muted on raised", "fg": "#9ea39b", "bg": "#1e211e", "kind": "text"},
+ {"name": "dark accent text on page", "fg": "#9cc26a", "bg": "#161816", "kind": "text"},
+ {"name": "dark accent text on raised", "fg": "#9cc26a", "bg": "#1e211e", "kind": "text"},
+ {"name": "dark button text on accent", "fg": "#161816", "bg": "#9cc26a", "kind": "text"},
+ {"name": "dark rail segment on raised", "fg": "#9cc26a", "bg": "#1e211e", "kind": "ui"},
+ {"name": "dark chart bar neutral on raised", "fg": "#8c9189", "bg": "#1e211e", "kind": "ui"}
+]}

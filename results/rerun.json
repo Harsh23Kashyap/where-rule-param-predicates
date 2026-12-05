@@ -1,0 +1,40 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked venv (environment/.venv from uv.lock, no rebuild) and same patched Jaseci e2b6b9f; one fresh empty HOME for the whole rerun (jac JIR cache under ~/Library/Caches starts empty and is filled only by this rerun's own first call), PYTHONDONTWRITEBYTECODE=1 and a fresh empty PYTHONPYCACHEPREFIX per call",
+ "commands": [
+  "cd ../../toolkit && python3 -m prt heavy -- env PYTHONDONTWRITEBYTECODE=1 ./environment/.venv/bin/python ./scripts/rerun_clean.py results/rerun-2 --shared-home",
+  "python3 validate/compare_rerun.py"
+ ],
+ "rerun_dir": "results/rerun-2",
+ "aborted_attempt": "results/rerun-1: per-call fresh HOME; the first call took 116.6 s cold, which projects to about 90 min for 48 calls, so it was stopped by hand after 1 of 48 rows to fit the 12 min time box; that 1 row is kept, not compared",
+ "compared": [
+  "rows[].returncode",
+  "rows[].error",
+  "rows[].result.graphs",
+  "rows[].result.breaks",
+  "rows[].result.out_hash",
+  "recomputed summary (primary endpoint, controls, sign test, verdict)"
+ ],
+ "excluded_fields": [
+  "rows[].seconds",
+  "receipt cwd and timing"
+ ],
+ "tolerances": {
+  "breaks": "exact",
+  "graphs": "exact",
+  "out_hash": "exact"
+ },
+ "rows_compared": "48 of 48",
+ "rerun_summary": {
+  "pairs": 12,
+  "missing": 0,
+  "outputs_changed": 0,
+  "inline_control_not_fixed": 7,
+  "discordant_predicted": 5,
+  "discordant_reverse": 0,
+  "sign_test_p": 0.0625,
+  "verdict": "inconclusive"
+ },
+ "matched": true,
+ "differences": []
+}

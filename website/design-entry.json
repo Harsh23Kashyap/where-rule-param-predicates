@@ -1,0 +1,9 @@
+{
+ "slug": "study-106",
+ "institution": "University of Michigan",
+ "area": "compilers for machine learning: source rewrites that fix graph breaks in PyTorch 2",
+ "accent": "#47721c",
+ "type_pairing": "Seravek headings and labels / Charter text / Menlo source listings, break counts and hashes (system stacks)",
+ "archetype": "trace listing split: question, paper result and our finding beside one saved program's source and its two break rails, then the paper half beside our half under setting-named headings, then a program bench with program list, form switch, evidence sheet, compare picker, step-through and export, one 12-program breaks-after chart, then closed disclosures",
+ "signature": "break rail: one forward pass as a horizontal rail, each captured FX graph a solid moss segment and each graph break a notched cut, GraphMend off above and on below so a fixed break reads as a cut that closes"
+}

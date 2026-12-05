@@ -1,0 +1,14 @@
+[project]
+name = "study-106-env"
+version = "0.1.0"
+requires-python = "==3.13.*"
+dependencies = [
+  "torch==2.12.1",
+  "torchvision==0.27.1",
+  "numpy==2.4.6",
+  "transformers==4.52.4",
+  "pytest==8.4.2",
+]
+
+[tool.uv]
+package = false

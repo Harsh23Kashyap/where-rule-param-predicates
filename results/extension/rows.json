@@ -1,0 +1,626 @@
+[
+ {
+  "template": 0,
+  "variant": "inline",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 6.347,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 0,
+  "variant": "inline",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 6.96,
+  "result": {
+   "graphs": 1,
+   "breaks": 0,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 0,
+  "variant": "param",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 5.463,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 0,
+  "variant": "param",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 6.226,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 1,
+  "variant": "inline",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 5.087,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 1,
+  "variant": "inline",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 13.592,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 1,
+  "variant": "param",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 7.565,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 1,
+  "variant": "param",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 9.452,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 2,
+  "variant": "inline",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 7.945,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "05fb59e4cb497833"
+  },
+  "error": null
+ },
+ {
+  "template": 2,
+  "variant": "inline",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 11.245,
+  "result": {
+   "graphs": 1,
+   "breaks": 0,
+   "out_hash": "05fb59e4cb497833"
+  },
+  "error": null
+ },
+ {
+  "template": 2,
+  "variant": "param",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 9.704,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "05fb59e4cb497833"
+  },
+  "error": null
+ },
+ {
+  "template": 2,
+  "variant": "param",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 14.351,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "05fb59e4cb497833"
+  },
+  "error": null
+ },
+ {
+  "template": 3,
+  "variant": "inline",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 6.831,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "19f27485520a8eb3"
+  },
+  "error": null
+ },
+ {
+  "template": 3,
+  "variant": "inline",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 8.833,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "19f27485520a8eb3"
+  },
+  "error": null
+ },
+ {
+  "template": 3,
+  "variant": "param",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 4.923,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "19f27485520a8eb3"
+  },
+  "error": null
+ },
+ {
+  "template": 3,
+  "variant": "param",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 7.473,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "19f27485520a8eb3"
+  },
+  "error": null
+ },
+ {
+  "template": 4,
+  "variant": "inline",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 5.041,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 4,
+  "variant": "inline",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 6.887,
+  "result": {
+   "graphs": 1,
+   "breaks": 0,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 4,
+  "variant": "param",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 4.901,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 4,
+  "variant": "param",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 7.905,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 5,
+  "variant": "inline",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 5.713,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 5,
+  "variant": "inline",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 6.396,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 5,
+  "variant": "param",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 4.591,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 5,
+  "variant": "param",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 5.793,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 6,
+  "variant": "inline",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 5.195,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 6,
+  "variant": "inline",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 6.639,
+  "result": {
+   "graphs": 1,
+   "breaks": 0,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 6,
+  "variant": "param",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 4.484,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 6,
+  "variant": "param",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 6.059,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 7,
+  "variant": "inline",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 4.938,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 7,
+  "variant": "inline",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 8.145,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 7,
+  "variant": "param",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 5.957,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 7,
+  "variant": "param",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 9.508,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 8,
+  "variant": "inline",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 11.85,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 8,
+  "variant": "inline",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 8.995,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 8,
+  "variant": "param",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 6.749,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 8,
+  "variant": "param",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 9.541,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 9,
+  "variant": "inline",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 8.9,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 9,
+  "variant": "inline",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 11.858,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 9,
+  "variant": "param",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 10.292,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 9,
+  "variant": "param",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 18.613,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 10,
+  "variant": "inline",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 14.692,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 10,
+  "variant": "inline",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 13.034,
+  "result": {
+   "graphs": 1,
+   "breaks": 0,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 10,
+  "variant": "param",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 10.742,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 10,
+  "variant": "param",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 12.982,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "221b7be3cf7a21e9"
+  },
+  "error": null
+ },
+ {
+  "template": 11,
+  "variant": "inline",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 9.857,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 11,
+  "variant": "inline",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 17.139,
+  "result": {
+   "graphs": 2,
+   "breaks": 1,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 11,
+  "variant": "param",
+  "arm": "off",
+  "returncode": 0,
+  "seconds": 10.941,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ },
+ {
+  "template": 11,
+  "variant": "param",
+  "arm": "on",
+  "returncode": 0,
+  "seconds": 11.461,
+  "result": {
+   "graphs": 4,
+   "breaks": 3,
+   "out_hash": "4e1fa82be984a308"
+  },
+  "error": null
+ }
+]
