@@ -1,5 +1,7 @@
 # GraphMend's [Where] rule and predicates passed as parameters
 
+[Study website](https://harsh23kashyap.github.io/where-rule-param-predicates/)
+
 A small study of GraphMend (arXiv 2509.16248v5, accepted at CGO 2027), a source transformation in the Jac compiler that removes PyTorch 2 FX graph breaks before `torch.compile` runs. We reproduced one row of the authors' break analysis, then ran one registered test of our own.
 
 ## The question
