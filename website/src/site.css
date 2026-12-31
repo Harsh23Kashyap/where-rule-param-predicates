@@ -84,7 +84,8 @@ select { border-radius: 8px; border: 1px solid var(--line); background: var(--pa
 .pair-list dt { color: var(--muted); font-size: 0.9375rem; }
 .pair-list dd { margin: 0 0 8px; }
 .compare { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
-.compare select { width: 100%; }
+.compare select { min-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.compare .scroll-region { contain: inline-size; }
 .compare-out { min-width: 0; }
 .compare label { color: var(--text-2); }
 .compare-table { border-collapse: collapse; width: 100%; min-width: 30rem; margin-top: 8px; font-variant-numeric: tabular-nums; }
@@ -93,6 +94,7 @@ select { border-radius: 8px; border: 1px solid var(--line); background: var(--pa
 .playback { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .playback .note { margin: 0; }
 .evidence li { margin-bottom: 8px; }
+.evidence a { overflow-wrap: anywhere; }
 
 /* The one chart */
 .chart-svg { display: block; width: 100%; min-width: 36rem; max-width: 960px; height: auto; }

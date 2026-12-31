@@ -30,13 +30,13 @@
   <main id="main">
     <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" hidden>
-      <p>The saved results could not be loaded. The file data.json was missing or not readable, so no numbers are shown.</p>
+      <p>The saved results couldn’t load. Check your connection, then try again.</p>
       <button id="retry" type="button">Retry</button>
     </div>
     <div id="app" hidden>
       <section class="lead" aria-labelledby="question">
         <div class="lead-text">
-          <h1 id="question">Does GraphMend still fix a data-dependent branch when the condition arrives as a parameter?</h1>
+          <h1 id="question">Can GraphMend fix a branch when its condition is passed in?</h1>
           <h2 class="kicker">What the paper showed</h2>
           <p>GraphMend rewrites PyTorch model source in the Jac compiler before TorchDynamo traces it, so that common graph breaks never happen. On the paper's 27 models it removed most of the graph breaks it found, and its own harness, rerun here on one model, gave the result the paper reports for that row.</p>
           <h2 class="kicker">What we found on 12 generated programs</h2>
