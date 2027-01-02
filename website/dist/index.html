@@ -39,12 +39,13 @@
       <section class="lead" aria-labelledby="question">
         <div class="lead-text">
           <h1 id="question">Can GraphMend fix a branch when its condition is passed in?</h1>
-          <h2 class="kicker">What the paper showed</h2>
-          <p>GraphMend rewrites PyTorch model source in the Jac compiler before TorchDynamo traces it, so that common graph breaks never happen. On the paper's 27 models it removed most of the graph breaks it found, and its own harness, rerun here on one model, gave the result the paper reports for that row.</p>
-          <h2 class="kicker">What we found on 12 generated programs</h2>
-          <p class="finding" data-claim="C1"></p>
-          <p class="control" data-claim="C2"></p>
-          <p><a class="action" href="#bench">Open the program bench</a></p>
+          <p class="finding">In <strong>5 of 12</strong> matched programs, GraphMend removed the inline graph break while the version that took the condition as a parameter kept its breaks. The other seven inline controls failed, leaving the overall test inconclusive.</p>
+          <p><a class="action" href="#bench">Compare inline and parameter forms</a></p>
+          <details>
+            <summary>See the decision rule and inline controls</summary>
+            <p data-claim="C1"></p>
+            <p data-claim="C2"></p>
+          </details>
         </div>
         <figure class="saved" aria-labelledby="saved-cap">
           <figcaption id="saved-cap">Saved example: program <span data-slot="saved-id"></span>, condition <code data-slot="saved-pred"></code></figcaption>
@@ -90,7 +91,7 @@
         </section>
       </div>
 
-      <section id="bench" aria-labelledby="bench-h">
+      <section id="bench" tabindex="-1" aria-labelledby="bench-h">
         <h2 id="bench-h">Program bench: the 12 generated programs</h2>
         <p class="note">Pick a program, read its source, see the graphs and breaks TorchDynamo reported with GraphMend off and on, compare it with a second program and download the evidence. Every count here is read from the validated rows.</p>
         <div class="bench">
