@@ -123,3 +123,19 @@ button, .action, .program { transition: background-color 120ms ease-out, color 1
   .masthead, footer { padding-left: 16px; padding-right: 16px; }
   .saved, .bench-main { padding: 16px; }
 }
+
+.phone-breaks { display: none; }
+@media (max-width: 740px) {
+  .chart-svg { display: none; }
+  .phone-breaks { display: grid; gap: .7rem; }
+  .phone-breaks p { margin: 0 0 .35rem; }
+  .phone-program { border-inline-start: 2px solid var(--line); padding-inline-start: .55rem; }
+  .phone-program.selected { border-inline-start-color: var(--accent); }
+  .phone-break-row { display: grid; grid-template-columns: 4.8rem minmax(0,1fr) max-content; gap: .4rem; align-items: center; margin-top: .3rem; }
+  .phone-break-track { position: relative; height: .55rem; background: var(--line); }
+  .phone-break-track span { position: absolute; inset-block: 0; inset-inline-start: 0; }
+  .phone-off { border: 1px dashed var(--bar); }
+  .phone-on { background: var(--bar); }
+  .selected .phone-on { background: var(--accent); }
+  .phone-break-count { font-size: .875rem; }
+}

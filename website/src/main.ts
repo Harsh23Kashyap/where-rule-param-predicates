@@ -217,7 +217,28 @@ function drawChart(programs: Program[], selected: number): void {
       else s.appendChild(svg("circle", { cx: x0, cy: y + 14, r: 4, class: p.id === selected ? "zero sel" : "zero" }));
     });
   });
-  slot("chart").replaceChildren(s);
+  const compact = el("div", undefined, "phone-breaks");
+  compact.append(el("p", "Graph breaks per program. All bars use a 0–3 scale."));
+  for (const program of programs) {
+    const section = el("section", undefined, program.id === selected ? "phone-program selected" : "phone-program");
+    section.append(el("strong", `Program ${program.id}`));
+    for (const form of ["inline", "param"] as const) {
+      const arm = program.forms[form];
+      const row = el("div", undefined, "phone-break-row");
+      const track = el("span", undefined, "phone-break-track");
+      track.setAttribute("aria-hidden", "true");
+      const off = el("span", undefined, "phone-off");
+      off.style.width = `${100 * arm.off.breaks / barMax}%`;
+      const on = el("span", undefined, "phone-on");
+      on.style.width = `${100 * arm.on.breaks / barMax}%`;
+      track.append(off, on);
+      row.append(el("span", form === "inline" ? "Inline" : "Parameter"), track,
+        el("span", `${arm.off.breaks} off · ${arm.on.breaks} on`, "phone-break-count"));
+      section.append(row);
+    }
+    compact.append(section);
+  }
+  slot("chart").replaceChildren(s, compact);
 }
 
 const retry = document.querySelector<HTMLButtonElement>("#retry")!;
